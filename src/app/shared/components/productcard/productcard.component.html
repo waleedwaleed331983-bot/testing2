@@ -1,0 +1,35 @@
+@if(product()){
+
+<h2>coknknn  {{isInWishList()}}</h2>
+<button (click)="hello()">btn</button>
+<div
+    class="bg-neutral-primary-soft  cursor-pointer group block p-2 pb-0 overflow-hidden border border-default rounded-base shadow-xs">
+    <div class="size-[50px] flex justify-center items-center  p-1 rounded-full relative top-10px end-10px">
+        <i  #i (click)="addProductToWish(product()._id)" class="fa-regular fa-heart " [class.text-red-500]="isInWishList()"></i>
+    </div>
+    <div [routerLink]="['/productdetails', product()._id]">
+        <img class="rounded-base" [src]="product().imageCover" [alt]="product().title" />
+
+
+        <div class="mt-6 mb-2">
+            <span class="text-xs text-green-700">{{product().category.name}}</span>
+            <h2 class=" text-base font-semibold tracking-tight text-heading">{{product().title.split('
+                ').slice(0,2).join('
+                ')}}
+            </h2>
+        </div>
+
+
+        <div class="flex justify-between items-center">
+            <span class="text-xs text-green-600">{{product().price}}{{"EGP"|translate}}</span>
+            <span class="text-xs text-yellow-400">
+                <i class="fa-solid fa-star "></i>
+                {{product().ratingsAverage}}
+            </span>
+        </div>
+    </div>
+    <button (click)="addProductToCart(product()._id)"
+        class="cursor-pointer bg-green-700 group-hover:translate-y-0 duration-1000 translate-y-full rounded text-white w-full py-1">{{"Add
+        to cart"|translate}}</button>
+</div>
+}
